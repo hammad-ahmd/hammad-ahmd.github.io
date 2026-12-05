@@ -205,10 +205,36 @@ a {
 
 .intro {
   min-height: calc(100svh - var(--header-h));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: var(--col-gap);
+  align-content: center;
+  align-items: center;
   padding: 3rem 0 4rem;
+}
+
+.intro-figure {
+  position: relative;
+  margin: 0;
+}
+
+.intro-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400 / 787;
+  border-radius: 6px;
+  filter: brightness(0.8) saturate(0.8);
+}
+
+.intro-figure figcaption {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-3);
 }
 
 .intro-name {
@@ -753,8 +779,20 @@ a:focus-visible .la-head {
   .section,
   .tabs,
   .project,
-  .edu {
+  .edu,
+  .intro {
     grid-template-columns: 1fr;
+  }
+
+  .intro {
+    row-gap: 2.5rem;
+    min-height: 0;
+    padding-bottom: 1rem;
+  }
+
+  .intro-figure figcaption {
+    position: static;
+    margin-top: 0.6rem;
   }
 
   .edu {
